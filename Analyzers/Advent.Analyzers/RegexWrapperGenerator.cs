@@ -36,7 +36,7 @@ public sealed class RegexWrapperGenerator : IIncrementalGenerator
             {
                 Name: "MapToAttribute",
                 IsGenericType: true,
-                TypeArguments.Length: > 0
+                TypeArguments.Length: > 0,
             });
 
         if (attr?.AttributeClass is not { } attrClass)

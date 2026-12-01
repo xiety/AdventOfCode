@@ -15,7 +15,7 @@ public class ObjFile
         new(0, 0, 1),  // 7
     ];
 
-    static readonly int[,] cubeFaces = new [,] {
+    static readonly int[,] cubeFaces = new[,] {
         {0, 1, 2, 3}, // left
         {4, 5, 6, 7}, // right
         {0, 4, 7, 1}, // bottom

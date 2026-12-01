@@ -30,7 +30,7 @@ public static class Solver
 
         return parent.Connections
             .Where(c => !visited.Contains(c.Destination))
-            .SelectMany(c => Recurse([..visited, parent], c.Destination, target, total, distance + c.Distance));
+            .SelectMany(c => Recurse([.. visited, parent], c.Destination, target, total, distance + c.Distance));
     }
 
     static GraphNode[] LoadNodes(string[] lines)

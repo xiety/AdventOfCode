@@ -2,8 +2,8 @@
 
 namespace A2015.Problem16;
 
-using Ops = Dictionary<string, Func<int, int, bool>>;
 using Container = Dictionary<string, int>;
+using Ops = Dictionary<string, Func<int, int, bool>>;
 
 public static class Solver
 {

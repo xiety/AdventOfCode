@@ -121,7 +121,7 @@ public class TestGenerator : IIncrementalGenerator
         var className = solver.ToDisplayString();
 
         return Test(true) + "\n" + Test(false);
-        
+
         string Test(bool sample) => $$"""
             #line {{line}} "{{displayPath}}"
             [TestMethod]

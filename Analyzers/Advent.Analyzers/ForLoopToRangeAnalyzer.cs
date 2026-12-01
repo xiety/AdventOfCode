@@ -99,6 +99,6 @@ public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
     }
 
     static bool IsNumeric(ITypeSymbol? t)
-        => t is not null && t.AllInterfaces.Any(
-            i => i.Name == "INumber" && i.ContainingNamespace.ToDisplayString() == "System.Numerics");
+        => t?.AllInterfaces.Any(
+            i => i.Name == "INumber" && i.ContainingNamespace.ToDisplayString() == "System.Numerics") == true;
 }
