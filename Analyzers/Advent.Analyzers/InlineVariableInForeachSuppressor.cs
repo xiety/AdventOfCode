@@ -14,8 +14,8 @@ public class InlineVariableInForeachSuppressor : DiagnosticSuppressor
         suppressedDiagnosticId: "RCS1124",
         justification: "Don't inline before foreach");
 
-    public override ImmutableArray<SuppressionDescriptor> SupportedSuppressions =>
-        [suppression];
+    public override ImmutableArray<SuppressionDescriptor> SupportedSuppressions
+        => [suppression];
 
     public override void ReportSuppressions(SuppressionAnalysisContext context)
     {

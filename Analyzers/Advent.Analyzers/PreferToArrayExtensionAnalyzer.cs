@@ -11,7 +11,7 @@ namespace Advent.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public class PreferToArrayExtensionAnalyzer : DiagnosticAnalyzer
 {
-    public const string DiagnosticId = "ADVENT001";
+    public const string DiagnosticId = DiagnosticsIds.PreferToArrayExtensionAnalyzer;
 
     static readonly DiagnosticDescriptor rule = new(
         id: DiagnosticId,

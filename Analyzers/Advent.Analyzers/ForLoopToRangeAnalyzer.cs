@@ -10,7 +10,7 @@ namespace Advent.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
 {
-    public const string DiagnosticId = "ADVENT002";
+    public const string DiagnosticId = DiagnosticsIds.ForLoopToRangeAnalyzer;
 
     static readonly DiagnosticDescriptor rule = new(
         DiagnosticId,
@@ -20,7 +20,8 @@ public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
         DiagnosticSeverity.Info,
         true);
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [rule];
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics
+        => [rule];
 
     public override void Initialize(AnalysisContext context)
     {
