@@ -22,8 +22,8 @@ public static class Solver
 
         if (bag.TryGetValue(outputName, out var inBag))
         {
-            requiredNum = Math.Max(0, requiredNum - inBag);
-            bag[outputName] = Math.Max(0, inBag - outputNum);
+            requiredNum = long.Max(0, requiredNum - inBag);
+            bag[outputName] = long.Max(0, inBag - outputNum);
         }
 
         if (requiredNum == 0)

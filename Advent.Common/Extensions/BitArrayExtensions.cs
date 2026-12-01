@@ -17,7 +17,7 @@ public static class BitArrayExtensions
         {
             var result = (byte)0;
 
-            for (var n = 0; n < length; ++n)
+            foreach (var n in length)
             {
                 if (@this[n + offset])
                     result |= (byte)(1 << (length - n - 1));
@@ -34,7 +34,7 @@ public static class BitArrayExtensions
             var result = (BigInteger)0;
             var slider = (BigInteger)1 << (length - 1);
 
-            for (var n = 0; n < length; ++n)
+            foreach (var n in length)
             {
                 if (@this[n + offset])
                     result |= slider;
@@ -50,7 +50,7 @@ public static class BitArrayExtensions
             var result = (ulong)0;
             var slider = (uint)1 << @this.Length;
 
-            for (var n = 0; n < @this.Length; ++n)
+            foreach (var n in @this.Length)
             {
                 if (@this[n])
                     result |= slider;
@@ -87,8 +87,8 @@ public static class BitArrayExtensions
             var temp = new BitArray(array);
             var bits = new BitArray(temp.Count);
 
-            for (var i = 0; i < array.Length; ++i)
-                for (var b = 0; b < 8; ++b)
+            foreach (var i in array.Length)
+                foreach (var b in 8)
                     bits[i * 8 + b] = temp[i * 8 + 7 - b];
 
             return bits;

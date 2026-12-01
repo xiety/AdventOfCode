@@ -64,9 +64,9 @@ public static class Solver
             var nz2 = Array.IndexOf(allZ, rect.To.Z + 1);
 #pragma warning restore CS8604 // Possible null reference argument.
 
-            foreach (var nx in nx1..(Math.Min(nx2, allX.Length - 2) + 1))
-                foreach (var ny in ny1..(Math.Min(ny2, allY.Length - 2) + 1))
-                    foreach (var nz in nz1..(Math.Min(nz2, allZ.Length - 2) + 1))
+            foreach (var nx in nx1..(int.Min(nx2, allX.Length - 2) + 1))
+                foreach (var ny in ny1..(int.Min(ny2, allY.Length - 2) + 1))
+                    foreach (var nz in nz1..(int.Min(nz2, allZ.Length - 2) + 1))
                         yield return (nx, ny, nz);
         }
     }

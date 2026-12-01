@@ -8,7 +8,7 @@ public static class Solver
     [GeneratedTest<int>(3, 1139)]
     public static int RunA(string[] lines)
         => LoadData(lines)
-            .Accumulate(Start, (acc, item) => Math.Mod(acc + item, Size))
+            .Accumulate(Start, (acc, item) => int.Mod(acc + item, Size))
             .Count(a => a == 0);
 
     [GeneratedTest<int>(6, 6684)]
@@ -17,8 +17,8 @@ public static class Solver
             .Accumulate((Pos: Start, Count: 0), (acc, item) =>
             {
                 var n = acc.Pos + item;
-                var count = Math.Abs(n / Size) + (n <= 0 && acc.Pos != 0 ? 1 : 0);
-                return (Math.Mod(n, Size), count);
+                var count = int.Abs(n / Size) + (n <= 0 && acc.Pos != 0 ? 1 : 0);
+                return (int.Mod(n, Size), count);
             })
             .Sum(a => a.Count);
 

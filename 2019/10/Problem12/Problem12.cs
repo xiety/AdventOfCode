@@ -29,7 +29,7 @@ public static class Solver
         var ry = simulation.Select(a => a[0].Pos.Y).FindRepeat();
         var rz = simulation.Select(a => a[0].Pos.Z).FindRepeat();
 
-        return Math.LCM((long)rx, ry, rz);
+        return long.LCM(rx, ry, rz);
     }
 
     static IEnumerable<Planet[]> Simulate(Planet[] items)
@@ -47,9 +47,9 @@ public static class Solver
         foreach (var (item1, item2) in items.EnumeratePairs())
         {
             var change = new Pos3(
-                Math.Sign(item2.Pos.X - item1.Pos.X),
-                Math.Sign(item2.Pos.Y - item1.Pos.Y),
-                Math.Sign(item2.Pos.Z - item1.Pos.Z));
+                int.Sign(item2.Pos.X - item1.Pos.X),
+                int.Sign(item2.Pos.Y - item1.Pos.Y),
+                int.Sign(item2.Pos.Z - item1.Pos.Z));
 
             item1.Velocity += change;
             item2.Velocity -= change;

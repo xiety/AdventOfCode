@@ -58,7 +58,7 @@ public static class Solver
                         if (newValue >= bestEnd)
                             continue;
 
-                        var maxlen = Math.Abs(end.X - newPos.X) + Math.Abs(end.Y - newPos.Y) + newValue;
+                        var maxlen = int.Abs(end.X - newPos.X) + int.Abs(end.Y - newPos.Y) + newValue;
 
                         if (maxlen >= bestEnd)
                             continue;

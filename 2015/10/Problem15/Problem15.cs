@@ -27,7 +27,7 @@ public static class Solver
     }
 
     static int Score(int[] counts, int[] item)
-        => Math.Max(0, counts.Zip(item).Sum(p => p.First * p.Second));
+        => int.Max(0, counts.Zip(item).Sum(p => p.First * p.Second));
 
     static int[][] CollectData(ItemRaw[] items)
         => items

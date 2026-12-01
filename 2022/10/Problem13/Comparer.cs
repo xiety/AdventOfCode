@@ -22,7 +22,7 @@ static class Comparer
         {
             if (first is ItemArray f && second is ItemArray s)
             {
-                var max = Math.Max(f.Items.Length, s.Items.Length);
+                var max = int.Max(f.Items.Length, s.Items.Length);
 
                 foreach (var i in max)
                 {

@@ -35,12 +35,10 @@ public static class ArrayEx
 
         public T[,] Transposed()
         {
-            var rows = array.GetLength(0);
-            var cols = array.GetLength(1);
-            var result = new T[cols, rows];
+            var result = new T[array.Height, array.Width];
 
-            for (var row = 0; row < rows; row++)
-                for (var col = 0; col < cols; col++)
+            foreach (var row in array.Width)
+                foreach (var col in array.Height)
                     result[col, row] = array[row, col];
 
             return result;
@@ -50,8 +48,8 @@ public static class ArrayEx
         {
             var dst = new T[array.Height, array.Width];
 
-            for (var r = 0; r < array.Width; ++r)
-                for (var c = 0; c < array.Height; ++c)
+            foreach (var r in array.Width)
+                foreach (var c in array.Height)
                     dst[c, array.Width - 1 - r] = array[r, c];
 
             return dst;
@@ -59,10 +57,10 @@ public static class ArrayEx
 
         public TR[,] ToArray<TR>(Func<T, TR> map)
         {
-            var result = new TR[array.GetLength(0), array.GetLength(1)];
+            var result = new TR[array.Width, array.Height];
 
-            for (var x = 0; x < array.GetLength(0); ++x)
-                for (var y = 0; y < array.GetLength(1); ++y)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     result[x, y] = map(array[x, y]);
 
             return result;
@@ -70,10 +68,10 @@ public static class ArrayEx
 
         public TR[,] ToArray<TR>(Func<T, Pos, TR> map)
         {
-            var result = new TR[array.GetLength(0), array.GetLength(1)];
+            var result = new TR[array.Width, array.Height];
 
-            for (var x = 0; x < array.GetLength(0); ++x)
-                for (var y = 0; y < array.GetLength(1); ++y)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     result[x, y] = map(array[x, y], new(x, y));
 
             return result;
@@ -81,8 +79,8 @@ public static class ArrayEx
 
         public void Fill(T value)
         {
-            for (var x = 0; x < array.GetLength(0); ++x)
-                for (var y = 0; y < array.GetLength(1); ++y)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     array[x, y] = value;
         }
 
@@ -93,7 +91,7 @@ public static class ArrayEx
         {
             var sb = new StringBuilder();
 
-            for (var y = 0; y < array.GetLength(1); ++y)
+            foreach (var y in array.Height)
             {
                 sb.AppendJoin(itemSeparator, array.GetRow(y).Select(format));
                 sb.Append(lineSeparator);
@@ -113,7 +111,7 @@ public static class ArrayEx
 
         public IEnumerable<T> GetRow(int row)
         {
-            for (var i = 0; i < array.GetLength(0); ++i)
+            foreach (var i in array.Width)
                 yield return array[i, row];
         }
 
@@ -130,13 +128,13 @@ public static class ArrayEx
 
         public IEnumerable<T> GetColumn(int column)
         {
-            for (var i = 0; i < array.GetLength(1); ++i)
+            foreach (var i in array.GetLength(1))
                 yield return array[column, i];
         }
 
         public IEnumerable<T[]> GetColumns()
         {
-            for (var x = 0; x < array.Width; ++x)
+            foreach (var x in array.Width)
                 yield return GetColumn(array, x).ToArray();
         }
 
@@ -164,49 +162,49 @@ public static class ArrayEx
         }
 
         public bool IsInBounds(Pos p)
-            => p.X >= 0 && p.X < array.GetLength(0) && p.Y >= 0 && p.Y < array.GetLength(1);
+            => p.X >= 0 && p.X < array.Width && p.Y >= 0 && p.Y < array.Height;
 
         public IEnumerable<Pos> EnumeratePositions()
         {
-            for (var y = 0; y < array.GetLength(1); ++y)
-                for (var x = 0; x < array.GetLength(0); ++x)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     yield return new(x, y);
         }
 
         public IEnumerable<(Pos Pos, T Item)> Enumerate()
         {
-            for (var y = 0; y < array.GetLength(1); ++y)
-                for (var x = 0; x < array.GetLength(0); ++x)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     yield return (new(x, y), array[x, y]);
         }
 
         public IEnumerable<T> EnumerateItems()
         {
-            for (var y = 0; y < array.GetLength(1); ++y)
-                for (var x = 0; x < array.GetLength(0); ++x)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     yield return array[x, y];
         }
 
         public IEnumerable<Pos> EnumeratePositionsOf(T value)
         {
-            for (var y = 0; y < array.GetLength(1); ++y)
-                for (var x = 0; x < array.GetLength(0); ++x)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     if (array[x, y]?.Equals(value) ?? false)
                         yield return new(x, y);
         }
 
         public IEnumerable<Pos> EnumeratePositionsOf(params T[] values)
         {
-            for (var y = 0; y < array.GetLength(1); ++y)
-                for (var x = 0; x < array.GetLength(0); ++x)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     if (values.Contains(array[x, y]))
                         yield return new(x, y);
         }
 
         public Pos FindValue(T value)
         {
-            for (var y = 0; y < array.GetLength(1); ++y)
-                for (var x = 0; x < array.GetLength(0); ++x)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     if (array[x, y]?.Equals(value) ?? false)
                         return new(x, y);
 
@@ -229,8 +227,8 @@ public static class ArrayEx
 
         public void ForEach(Action<Pos> action)
         {
-            for (var y = 0; y < array.GetLength(1); ++y)
-                for (var x = 0; x < array.GetLength(0); ++x)
+            foreach (var y in array.Height)
+                foreach (var x in array.Width)
                     action(new(x, y));
         }
 
@@ -272,8 +270,8 @@ public static class ArrayEx
             var w = array[0].Length;
             var matrix = new T[h, w];
 
-            for (var r = 0; r < h; ++r)
-                for (var c = 0; c < w; ++c)
+            foreach (var r in h)
+                foreach (var c in w)
                     matrix[r, c] = array[r][c];
 
             return matrix;
@@ -300,7 +298,7 @@ public static class ArrayEx
         {
             var result = new TResult[array.Length];
 
-            for (var i = 0; i < array.Length; i++)
+            foreach (var i in array.Length)
             {
                 var prev = i > 0 ? array[i - 1] : default;
                 var next = i < array.Length - 1 ? array[i + 1] : default;
@@ -312,7 +310,7 @@ public static class ArrayEx
 
         public void ForEach(Action<T> action)
         {
-            for (var i = 0; i < array.Length; ++i)
+            foreach (var i in array.Length)
                 action(array[i]);
         }
 
@@ -320,7 +318,7 @@ public static class ArrayEx
         {
             var comparer = EqualityComparer<T?>.Default;
 
-            for (var i = 0; i < array.Length; ++i)
+            foreach (var i in array.Length)
             {
                 if ((comparer.Equals(array[i], default) && comparer.Equals(search, default))
                  || (!comparer.Equals(array[i], default) && array[i]!.Equals(search)))
@@ -353,8 +351,8 @@ public static class ArrayEx
             var sh = small.Height;
             pos = null;
 
-            for (var i = 0; i <= bw - sw; ++i)
-                for (var j = 0; j <= bh - sh; ++j)
+            foreach (var i in bw - sw)
+                foreach (var j in bh - sh)
                 {
                     var match = true;
 
@@ -396,8 +394,8 @@ public static class ArrayEx
         {
             var array = new T[width, height];
 
-            for (var y = 0; y < height; ++y)
-                for (var x = 0; x < width; ++x)
+            foreach (var y in height)
+                foreach (var x in width)
                     array[x, y] = func(x, y);
 
             return array;
@@ -413,11 +411,20 @@ public static class ArrayEx
 
     extension<T>(T[,,] array)
     {
+        public int Width
+            => array.GetLength(0);
+
+        public int Height
+            => array.GetLength(1);
+
+        public int Breadth
+            => array.GetLength(2);
+
         public void Fill(T value)
         {
-            for (var x = 0; x < array.GetLength(0); ++x)
-                for (var y = 0; y < array.GetLength(1); ++y)
-                    for (var z = 0; z < array.GetLength(2); ++z)
+            foreach (var x in array.Width)
+                foreach (var y in array.Height)
+                    foreach (var z in array.Breadth)
                         array[x, y, z] = value;
         }
 
@@ -428,9 +435,9 @@ public static class ArrayEx
             => array[p.X, p.Y, p.Z] = value;
 
         public bool IsInBounds(Pos3 p)
-            => p.X >= 0 && p.X < array.GetLength(0)
-            && p.Y >= 0 && p.Y < array.GetLength(1)
-            && p.Z >= 0 && p.Z < array.GetLength(2);
+            => p.X >= 0 && p.X < array.Width
+            && p.Y >= 0 && p.Y < array.Height
+            && p.Z >= 0 && p.Z < array.Breadth;
     }
 
     extension(bool[,] array)

@@ -63,7 +63,7 @@ public static class Solver
     static IEnumerable<Pos> CastShadow(Rect rect, Pos observatory, Pos asteroid)
     {
         var distance = asteroid - observatory;
-        var g = Math.GCD(distance.X, distance.Y);
+        var g = int.GCD(distance.X, distance.Y);
         var step = new Pos(distance.X / g, distance.Y / g);
         var pos = asteroid;
 
@@ -76,7 +76,7 @@ public static class Solver
     }
 
     static double Angle(Pos direction)
-        => Math.PI * 2 - Math.Atan2(direction.X, direction.Y);
+        => double.Pi * 2 - double.Atan2(direction.X, direction.Y);
 
     static bool See(Rect rect, IEnumerable<Pos> asteroids, Pos observatory, Pos asteroid)
     {

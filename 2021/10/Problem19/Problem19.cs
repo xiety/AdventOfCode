@@ -42,9 +42,9 @@ public static class Solver
                 var ta = dic[a].Translate;
                 var tb = dic[b].Translate;
 
-                var dist = Math.Abs(ta.X - tb.X)
-                            + Math.Abs(ta.Y - tb.Y)
-                            + Math.Abs(ta.Z - tb.Z);
+                var dist = int.Abs(ta.X - tb.X)
+                            + int.Abs(ta.Y - tb.Y)
+                            + int.Abs(ta.Z - tb.Z);
 
                 if (dist > max)
                     max = dist;

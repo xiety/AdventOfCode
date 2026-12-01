@@ -11,6 +11,7 @@ public static class ListExtensions
         }
 
         // to make it possible to add elements to a list during enumeration
+        [Diagnostics.CodeAnalysis.SuppressMessage("Style", "ADVENT002:Use foreach with range instead of for-loop", Justification = "Mutable expression")]
         public IEnumerable<T> Enumerate()
         {
             for (var i = 0; i < list.Count; ++i)

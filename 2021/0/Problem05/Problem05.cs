@@ -38,7 +38,7 @@ public static class Solver
         var signX = item.FromX < item.ToX ? 1 : -1;
         var signY = item.FromY < item.ToY ? 1 : -1;
 
-        var max = Math.Max(item.FromX, item.ToX) - Math.Min(item.FromX, item.ToX) + 1;
+        var max = int.Max(item.FromX, item.ToX) - int.Min(item.FromX, item.ToX) + 1;
 
         foreach (var i in max)
             array[item.FromX + i * signX, item.FromY + i * signY]++;
@@ -62,8 +62,8 @@ public static class Solver
 
     static (int, int) FindSize(Item[] items)
     {
-        var maxX = Math.Max(items.Max(a => a.FromX), items.Max(a => a.ToX));
-        var maxY = Math.Max(items.Max(a => a.FromY), items.Max(a => a.ToY));
+        var maxX = int.Max(items.Max(a => a.FromX), items.Max(a => a.ToX));
+        var maxY = int.Max(items.Max(a => a.FromY), items.Max(a => a.ToY));
 
         return (maxX + 1, maxY + 1);
     }

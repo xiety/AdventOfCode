@@ -31,13 +31,16 @@ public readonly record struct Pos(int X, int Y)
         => new(a.X - num, a.Y - num);
 
     public int ManhattanLength
-        => Math.Abs(X) + Math.Abs(Y);
+        => int.Abs(X) + int.Abs(Y);
 
     public static Pos Min(Pos a, Pos b)
-        => new(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y));
+    {
+        var test = int.Max(1, 2);
+        return new(int.Min(a.X, b.X), int.Min(a.Y, b.Y));
+    }
 
     public static Pos Max(Pos a, Pos b)
-        => new(Math.Max(a.X, b.X), Math.Max(a.Y, b.Y));
+        => new(int.Max(a.X, b.X), int.Max(a.Y, b.Y));
 
     public static Pos Parse(string text)
         => CompiledPosRegex.PosRegex.MapTo<Pos>(text);
@@ -66,13 +69,13 @@ public readonly record struct Pos3(int X, int Y, int Z)
         => a.X <= b.X && a.Y <= b.Y && a.Z <= b.Z;
 
     public int ManhattanLength
-        => Math.Abs(X) + Math.Abs(Y) + Math.Abs(Z);
+        => int.Abs(X) + int.Abs(Y) + int.Abs(Z);
 
     public long LengthSquared
         => (long)X * X + (long)Y * Y + (long)Z * Z;
 
     public double Length
-        => Math.Sqrt(LengthSquared);
+        => double.Sqrt(LengthSquared);
 
     public static Pos3 Parse(string text)
         => CompiledPosRegex.Pos3Regex.MapTo<Pos3>(text);
@@ -94,7 +97,7 @@ public static class PosExtensions
 
         public Pos Rotate(int degrees)
         {
-            var steps = Math.Mod(degrees / 90, 4);
+            var steps = int.Mod(degrees / 90, 4);
             return steps switch
             {
                 1 => new(p.Y, -p.X),

@@ -47,7 +47,7 @@ public static class Solver
                 else if (tile == Tile.Paddle)
                     paddlePos = pos;
 
-                joystick.Value = Math.Sign(ballPos.X - paddlePos.X);
+                joystick.Value = int.Sign(ballPos.X - paddlePos.X);
             }
         }
 

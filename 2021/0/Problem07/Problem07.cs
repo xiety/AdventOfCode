@@ -6,7 +6,7 @@ public static class Solver
     public static long RunA(string[] lines)
     {
         var items = LoadData(lines);
-        return Find(items, (a, best) => Math.Abs(best - a));
+        return Find(items, (a, best) => int.Abs(best - a));
     }
 
     [GeneratedTest<long>(168, 92948968)]
@@ -22,7 +22,7 @@ public static class Solver
 
     static int Dist(int a, int b)
     {
-        var n = Math.Abs(b - a);
+        var n = int.Abs(b - a);
         return n * (n + 1) / 2;
     }
 

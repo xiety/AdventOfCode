@@ -61,8 +61,8 @@ public readonly record struct Rect3(Pos3 From, Pos3 To)
             return null;
 
         return new(
-            new(Math.Max(From.X, rect.From.X), Math.Max(From.Y, rect.From.Y), Math.Max(From.Z, rect.From.Z)),
-            new(Math.Min(To.X, rect.To.X), Math.Min(To.Y, rect.To.Y), Math.Min(To.Z, rect.To.Z))
+            new(int.Max(From.X, rect.From.X), int.Max(From.Y, rect.From.Y), int.Max(From.Z, rect.From.Z)),
+            new(int.Min(To.X, rect.To.X), int.Min(To.Y, rect.To.Y), int.Min(To.Z, rect.To.Z))
         );
     }
 }

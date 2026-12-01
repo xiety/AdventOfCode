@@ -92,7 +92,7 @@ public class Map3d
 {
     readonly bool[,,] data;
 
-    public Pos3 Size => new(data.GetLength(0), data.GetLength(1), data.GetLength(2));
+    public Pos3 Size => new(data.Width, data.Height, data.Breadth);
 
     public Map3d(Pos3 size)
         => data = new bool[size.X, size.Y, size.Z];

@@ -10,7 +10,7 @@ public static class Solver
         var (left, right) = LoadData(lines);
 
         return left.Order().Zip(right.Order())
-            .Sum(a => Math.Abs(a.First - a.Second));
+            .Sum(a => int.Abs(a.First - a.Second));
     }
 
     [GeneratedTest<int>(31, 21790168)]

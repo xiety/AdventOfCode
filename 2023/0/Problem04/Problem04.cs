@@ -17,7 +17,7 @@ public static class Solver
         var calculates = cards.ToArray(a => (a.Number, Win: CalcWin(a), Copies: 1));
 
         foreach (var i in calculates.Length)
-            foreach (var j in (i + 1)..Math.Min(i + 1 + calculates[i].Win, calculates.Length))
+            foreach (var j in (i + 1)..int.Min(i + 1 + calculates[i].Win, calculates.Length))
                 calculates[j].Copies += calculates[i].Copies;
 
         return calculates.Sum(a => a.Copies);
@@ -29,7 +29,7 @@ public static class Solver
     static int CalcPoints(Card card)
     {
         var win = CalcWin(card);
-        return win == 0 ? 0 : (int)Math.Pow(2, win - 1);
+        return win == 0 ? 0 : (int)double.Pow(2, win - 1);
     }
 }
 

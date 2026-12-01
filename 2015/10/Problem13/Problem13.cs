@@ -16,7 +16,7 @@ public static class Solver
     {
         var items = LoadItems(lines);
         var scores = CreateScores(items, additional);
-        return Recurse([], scores.GetLength(0), scores);
+        return Recurse([], scores.Width, scores);
     }
 
     static int Recurse(int[] table, int num, int[,] scores)
@@ -53,7 +53,7 @@ public static class Solver
 
     static int Score(int[] table, int[,] scores)
         => table
-            .Select(a => (table[a], table[Math.Mod(a + 1, table.Length)]))
+            .Select(a => (table[a], table[int.Mod(a + 1, table.Length)]))
             .Sum(a => scores[a.Item1, a.Item2] + scores[a.Item2, a.Item1]);
 
     static ItemRaw[] LoadItems(string[] lines)

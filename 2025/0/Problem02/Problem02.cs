@@ -31,7 +31,7 @@ public static class Solver
 
     static bool IsValid(string text, bool limit)
         => Enumerable.Primes((limit ? 2 : text.Length) + 1)
-            .Select(a => Math.DivRem(text.Length, a))
+            .Select(a => int.DivRem(text.Length, a))
             .Where(a => a.Remainder == 0)
             .Select(a => a.Quotient)
             .All(size => Enumerable.RangeTo(size, text.Length - size + 1, size)

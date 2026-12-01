@@ -172,7 +172,7 @@ static class Cpu
 
     static int Div(ref long result, State state, long p1, int pointer)
     {
-        result = state.A / (long)Math.Pow(2, Combo(state, p1));
+        result = state.A / (long)double.Pow(2, Combo(state, p1));
         return pointer + 2;
     }
 

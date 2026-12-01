@@ -54,7 +54,7 @@ public static class Fors
             }
             else
             {
-                for (var i = 0; i <= remaining; ++i)
+                foreach (var i in remaining)
                 {
                     buffer[index] = i;
                     foreach (var item in Fill(remaining - i, index + 1))

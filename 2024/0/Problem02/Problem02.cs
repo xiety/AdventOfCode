@@ -24,7 +24,7 @@ public static class Solver
         if (!item.SequenceEqual(item.Order()) && !item.SequenceEqual(item.OrderDescending()))
             return false;
 
-        var diffs = item.Chain().ToArray(a => Math.Abs(a.Second - a.First));
+        var diffs = item.Chain().ToArray(a => int.Abs(a.Second - a.First));
         var maxDiff = diffs.Max();
         var minDiff = diffs.Min();
 

@@ -132,8 +132,8 @@ public static class Solver
             {
                 var nd = tv.Value / 2.0;
 
-                var left = (int)Math.Floor(nd);
-                var right = (int)Math.Ceiling(nd);
+                var left = (int)double.Floor(nd);
+                var right = (int)double.Ceiling(nd);
 
                 input.Tokens.RemoveAt(i);
 

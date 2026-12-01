@@ -23,7 +23,7 @@ public static class Solver
 
     static int Parse(bool[] array)
     {
-        var max = (int)Math.Pow(2, array.Length);
+        var max = (int)double.Pow(2, array.Length);
 
         return array.Aggregate((min: 0, max), (acc, c) => c
             ? (acc.min / 2 + acc.max / 2, acc.max)

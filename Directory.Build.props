@@ -27,7 +27,7 @@
     <ProjectReference Include="$(MSBuildThisFileDirectory)Advent.BaseTests\Advent.BaseTests.csproj" />
   </ItemGroup>
 
-  <ItemGroup Condition="!$(MSBuildProjectFullPath.Contains('Advent.Common'))">
+  <ItemGroup>
     <ProjectReference Include="$(MSBuildThisFileDirectory)Analyzers\Advent.Analyzers\Advent.Analyzers.csproj"
                       PrivateAssets="all"
                       ReferenceOutputAssembly="false"

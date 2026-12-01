@@ -34,10 +34,10 @@ public class ObjFile
     {
         var size = pos2 - pos1;
 
-        for (var i = 0; i < 8; ++i)
+        foreach (var i in 8)
             vList.Add(cubeVertices[i] * size + pos1);
 
-        for (var i = 0; i < 6; i++)
+        foreach (var i in 6)
             fList.Add([cubeFaces[i, 0] + offset, cubeFaces[i, 1] + offset, cubeFaces[i, 2] + offset, cubeFaces[i, 3] + offset]);
 
         offset += 8;

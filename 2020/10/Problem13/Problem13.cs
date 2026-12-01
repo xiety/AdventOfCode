@@ -11,7 +11,7 @@ public static class Solver
 
         return items
             .OfType<int>()
-            .Select(a => (Item: a, Diff: Math.Mod(-target, a)))
+            .Select(a => (Item: a, Diff: int.Mod(-target, a)))
             .Select(a => (a.Diff, Result: a.Diff * a.Item))
             .MinBy(a => a.Diff)
             .Result;

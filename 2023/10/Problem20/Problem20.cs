@@ -67,7 +67,7 @@ public static class Solver
         while (conjDic.Where(a => prev.Contains(a.Key)).Take(prev.Count + 1).Count() != prev.Count
             || !conjDic.Where(a => prev.Contains(a.Key)).All(a => a.Value.Count > 1));
 
-        return Math.LCM(conjDic.Where(a => prev.Contains(a.Key))
+        return long.LCM(conjDic.Where(a => prev.Contains(a.Key))
             .Select(a => a.Value[1] - a.Value[0]));
     }
 

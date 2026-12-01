@@ -27,8 +27,8 @@ public static class Solver
 
     static int Calc(int totalTime, Item item)
     {
-        var (loops, rest) = Math.DivRem(totalTime, item.Time + item.Rest);
-        return (loops * item.Time + Math.Min(rest, item.Time)) * item.Speed;
+        var (loops, rest) = int.DivRem(totalTime, item.Time + item.Rest);
+        return (loops * item.Time + int.Min(rest, item.Time)) * item.Speed;
     }
 
     static int TotalTime(bool isSample)

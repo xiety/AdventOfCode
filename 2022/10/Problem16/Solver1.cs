@@ -44,7 +44,7 @@ public sealed class Solver1
             var newReleased = released.AddBefore(parent.Id);
             var newReleases = releases.AddBefore(new(parent.Rate, currentTime + 1));
 
-            maximum = Math.Max(maximum, Recurse(path, newReleased, newReleases, currentTime + 1, parent, true));
+            maximum = int.Max(maximum, Recurse(path, newReleased, newReleases, currentTime + 1, parent, true));
         }
 
         //return (from child in parent.Connections
@@ -54,7 +54,7 @@ public sealed class Solver1
 
         foreach (var child in parent.Connections)
             if (opened || child.Name != path.Next?.Value)
-                maximum = Math.Max(maximum, Recurse(path, released, releases, currentTime + 1, child, false));
+                maximum = int.Max(maximum, Recurse(path, released, releases, currentTime + 1, child, false));
 
         return maximum;
     }

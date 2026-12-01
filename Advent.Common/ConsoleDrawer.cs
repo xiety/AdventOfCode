@@ -18,9 +18,9 @@ public class ConsoleDrawer
         lastFrame = new char[width, height];
         currentFrame = new char[width, height];
 
-        for (var x = 0; x < width; ++x)
+        foreach (var x in width)
         {
-            for (var y = 0; y < height; ++y)
+            foreach (var y in height)
             {
                 lastFrame[x, y] = ' ';
                 currentFrame[x, y] = ' ';
@@ -39,9 +39,9 @@ public class ConsoleDrawer
 
     public void Draw()
     {
-        for (var x = 0; x < width; ++x)
+        foreach (var x in width)
         {
-            for (var y = 0; y < height; ++y)
+            foreach (var y in height)
             {
                 if (currentFrame[x, y] != lastFrame[x, y])
                 {

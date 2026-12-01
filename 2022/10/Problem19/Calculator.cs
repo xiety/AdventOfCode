@@ -28,7 +28,7 @@ class Calculator(int maxLevel)
 
         geodes = Build(context, item, level, resources, pack, geodes);
 
-        geodes = Math.Max(geodes, RecurseDig(context, item, level, resources, pack, pack));
+        geodes = int.Max(geodes, RecurseDig(context, item, level, resources, pack, pack));
 
         return geodes;
     }
@@ -37,7 +37,7 @@ class Calculator(int maxLevel)
     {
         if (resources.Ore >= item.GeodeOreCost && resources.Obsidian >= item.GeodeObsidianCost)
         {
-            geodes = Math.Max(geodes, RecurseDig(context, item, level,
+            geodes = int.Max(geodes, RecurseDig(context, item, level,
                 resources with { Ore = resources.Ore - item.GeodeOreCost, Obsidian = resources.Obsidian - item.GeodeObsidianCost },
                 pack,
                 pack with { GeodeRobot = pack.GeodeRobot + 1 }
@@ -46,7 +46,7 @@ class Calculator(int maxLevel)
 
         if (resources.Ore >= item.ObsidianOreCost && resources.Clay >= item.ObsidianClayCost)
         {
-            geodes = Math.Max(geodes, RecurseDig(context, item, level,
+            geodes = int.Max(geodes, RecurseDig(context, item, level,
                 resources with { Ore = resources.Ore - item.ObsidianOreCost, Clay = resources.Clay - item.ObsidianClayCost },
                 pack,
                 pack with { ObsidianRobot = pack.ObsidianRobot + 1 }
@@ -55,7 +55,7 @@ class Calculator(int maxLevel)
 
         if (resources.Ore >= item.ClayOreCost)
         {
-            geodes = Math.Max(geodes, RecurseDig(context, item, level,
+            geodes = int.Max(geodes, RecurseDig(context, item, level,
                 resources with { Ore = resources.Ore - item.ClayOreCost },
                 pack,
                 pack with { ClayRobot = pack.ClayRobot + 1 }
@@ -64,7 +64,7 @@ class Calculator(int maxLevel)
 
         if (resources.Ore >= item.OreOreCost)
         {
-            geodes = Math.Max(geodes, RecurseDig(context, item, level,
+            geodes = int.Max(geodes, RecurseDig(context, item, level,
                 resources with { Ore = resources.Ore - item.OreOreCost },
                 pack,
                 pack with { OreRobot = pack.OreRobot + 1 }

@@ -64,7 +64,7 @@ public static class Solver
         };
 
     static bool IsBetween(int p1, int p2, int m)
-        => Math.Min(p1, p2) <= m && m <= Math.Max(p1, p2);
+        => int.Min(p1, p2) <= m && m <= int.Max(p1, p2);
 
     static Pos Parse(string text)
     {

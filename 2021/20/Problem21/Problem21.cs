@@ -56,7 +56,7 @@ public static class Solver
 
         var (win1, win2) = Recurse(0, 0, 0, players[0], players[1], target, dic);
 
-        return Math.Max(win1, win2);
+        return long.Max(win1, win2);
     }
 
     static (long, long) Recurse(int level, int score1, int score2, int position1, int position2, int target, Dictionary<int, int> dic)

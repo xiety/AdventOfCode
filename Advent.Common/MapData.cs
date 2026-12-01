@@ -11,8 +11,8 @@ public static class MapData
         var width = lines[0].Length;
         var data = new T[width, height];
 
-        for (var y = 0; y < height; ++y)
-            for (var x = 0; x < width; ++x)
+        foreach (var y in height)
+            foreach (var x in width)
                 data[x, y] = parse(lines[y][x]);
 
         return data;
@@ -23,8 +23,8 @@ public static class MapData
         var height = lines.Length;
         var width = lines[0].Length;
 
-        for (var y = 0; y < height; ++y)
-            for (var x = 0; x < width; ++x)
+        foreach (var y in height)
+            foreach (var x in width)
                 if (lines[y][x] == c)
                     return new(x, y);
 

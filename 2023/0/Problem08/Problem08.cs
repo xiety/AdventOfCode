@@ -56,7 +56,7 @@ public static class Solver
             all.Add(list);
         }
 
-        return Math.LCM(all.Select(a => (long)a.Max())); //little cheat with max
+        return long.LCM(all.Select(a => (long)a.Max())); //little cheat with max
     }
 
     static (int[] path, Node[]) LoadData(string[] lines)

@@ -1,20 +1,21 @@
-﻿using System.Numerics;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 
 namespace System;
 
+[SuppressMessage("Design", "CA1000:Do not declare static members on generic types", Justification = "Requirement")]
 public static class MathExtensions
 {
-    extension(Math)
+    extension<T>(T)
+        where T : IBinaryInteger<T>
     {
-        public static T Mod<T>(T x, T m)
-            where T : INumber<T>
+        public static T Mod(T x, T m)
         {
             var r = x % m;
             return r < T.Zero ? r + m : r;
         }
 
-        public static T GCD<T>(T a, T b)
-            where T : INumber<T>
+        public static T GCD(T a, T b)
         {
             while (b != T.Zero)
                 (a, b) = (b, a % b);
@@ -22,12 +23,10 @@ public static class MathExtensions
             return T.Abs(a);
         }
 
-        public static T GCD<T>(params IEnumerable<T> numbers)
-            where T : INumber<T>
+        public static T GCD(params IEnumerable<T> numbers)
             => numbers.Aggregate(GCD);
 
-        public static T LCM<T>(T a, T b)
-            where T : INumber<T>
+        public static T LCM(T a, T b)
         {
             if (a == T.Zero || b == T.Zero)
                 return T.Zero;
@@ -35,19 +34,17 @@ public static class MathExtensions
             return T.Abs(a / GCD(a, b) * b);
         }
 
-        public static T LCM<T>(params IEnumerable<T> numbers)
-            where T : INumber<T>
+        public static T LCM(params IEnumerable<T> numbers)
             => numbers.Aggregate(LCM);
 
-        public static T ModPow<T, TWide>(T value, T exponent, T modulus)
-            where T : IBinaryInteger<T>
+        public static T ModPow<TWide>(T value, T exponent, T modulus)
             where TWide : IBinaryInteger<TWide>
         {
             if (modulus == T.One)
                 return T.Zero;
 
             var result = T.One;
-            value = Math.Mod(value, modulus);
+            value = Mod(value, modulus);
 
             while (exponent > T.Zero)
             {
@@ -61,8 +58,7 @@ public static class MathExtensions
             return result;
         }
 
-        public static T MulMod<T, TWide>(T a, T b, T mod)
-            where T : IBinaryInteger<T>
+        public static T MulMod<TWide>(T a, T b, T mod)
             where TWide : IBinaryInteger<TWide>
         {
             var wa = TWide.CreateChecked(a);
@@ -103,26 +99,17 @@ public static class MathExtensions
 
         public static IEnumerable<T[]> BinaryCounting<T>(int n)
         {
-            var comb = (long)Math.Pow(2, n);
+            var comb = (long)double.Pow(2, n);
 
-            for (var i = 0L; i < comb; ++i)
+            foreach (var i in comb)
             {
                 var array = new T[n];
 
-                for (var j = 0; j < n; ++j)
+                foreach (var j in n)
                     array[j] = (T)Convert.ChangeType((i & 1L << j) >> j, typeof(T));
 
                 yield return array;
             }
         }
-    }
-
-    extension(ulong a)
-    {
-        public ulong MulMod(ulong b, ulong mod)
-            => Math.MulMod<ulong, UInt128>(a, b, mod);
-
-        public ulong ModPow(ulong b, ulong mod)
-            => Math.ModPow<ulong, UInt128>(a, b, mod);
     }
 }

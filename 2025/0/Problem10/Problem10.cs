@@ -20,7 +20,7 @@ public static class Solver
         return Memoization.RunRecursive<int, int, int>(0, 0,
             (recurse, index, mask) => index == buttons.Length
                     ? (mask == target ? 0 : short.MaxValue)
-                    : Math.Min(
+                    : int.Min(
                         recurse(index + 1, mask),
                         recurse(index + 1, mask ^ buttons[index]) + 1));
     }

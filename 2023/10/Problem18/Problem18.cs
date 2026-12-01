@@ -20,8 +20,8 @@ public static class Solver
 
         foreach (var newpos in items.Select(item => pos + GetOffset(item)))
         {
-            for (var y = Math.Min(pos.Y, newpos.Y); y < Math.Max(pos.Y, newpos.Y) + 1; ++y)
-                for (var x = Math.Min(pos.X, newpos.X); x < Math.Max(pos.X, newpos.X) + 1; ++x)
+            for (var y = int.Min(pos.Y, newpos.Y); y < int.Max(pos.Y, newpos.Y) + 1; ++y)
+                for (var x = int.Min(pos.X, newpos.X); x < int.Max(pos.X, newpos.X) + 1; ++x)
                     map[x - minX + 1, y - minY + 1] = true;
 
             pos = newpos;
@@ -46,10 +46,10 @@ public static class Solver
             .Select(GetOffset)
             .Aggregate<Pos, Pos[]>([Pos.Zero], (acc, a) => [.. acc, acc[^1] + a]);
 
-        return Math.Abs(points.Chain()
+        return long.Abs(points.Chain()
             .Sum(a =>
                 (long)a.First.X * a.Second.Y - (long)a.First.Y * a.Second.X
-              + Math.Abs((long)(a.Second.X - a.First.X + 1) * (a.Second.Y - a.First.Y + 1)))) / 2L + 1L;
+              + long.Abs((long)(a.Second.X - a.First.X + 1) * (a.Second.Y - a.First.Y + 1)))) / 2L + 1L;
     }
 
     [GeneratedTest<long>(952408144115, 63806916814808)]
@@ -133,10 +133,10 @@ public static class Solver
                 if (!fillMap[ix, iy])
                 {
                     if (ix > 0 && fillMap[ix - 1, iy])
-                        volume += Math.Abs(possibleY[iy] - possibleY[iy + 1]);
+                        volume += int.Abs(possibleY[iy] - possibleY[iy + 1]);
 
                     if (iy > 0 && fillMap[ix, iy - 1])
-                        volume += Math.Abs(possibleX[ix] - possibleX[ix + 1]);
+                        volume += int.Abs(possibleX[ix] - possibleX[ix + 1]);
 
                     if (ix > 0 && iy > 0 && fillMap[ix, iy - 1] && fillMap[ix - 1, iy])
                         volume--;
@@ -160,10 +160,10 @@ public static class Solver
         {
             pos += GetOffset(item);
 
-            minX = Math.Min(minX, pos.X);
-            maxX = Math.Max(maxX, pos.X);
-            minY = Math.Min(minY, pos.Y);
-            maxY = Math.Max(maxY, pos.Y);
+            minX = int.Min(minX, pos.X);
+            maxX = int.Max(maxX, pos.X);
+            minY = int.Min(minY, pos.Y);
+            maxY = int.Max(maxY, pos.Y);
         }
 
         return (minX, maxX, minY, maxY);
@@ -176,8 +176,8 @@ public static class Solver
             if (item1.Y == item2.Y)
                 return false;
 
-            var minY = Math.Min(item1.Y, item2.Y);
-            var maxY = Math.Max(item1.Y, item2.Y);
+            var minY = int.Min(item1.Y, item2.Y);
+            var maxY = int.Max(item1.Y, item2.Y);
 
             if (minY > middle.Y || maxY < middle.Y)
                 return false;
@@ -191,8 +191,8 @@ public static class Solver
         if (item1.X == item2.X)
             return false;
 
-        var minX = Math.Min(item1.X, item2.X);
-        var maxX = Math.Max(item1.X, item2.X);
+        var minX = int.Min(item1.X, item2.X);
+        var maxX = int.Max(item1.X, item2.X);
 
         if (minX > middle.X || maxX < middle.X)
             return false;

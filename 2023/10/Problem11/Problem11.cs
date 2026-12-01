@@ -77,5 +77,5 @@ public static class Solver
     }
 
     static long Distance(Pos from, Pos to)
-        => Math.Abs(from.X - to.X) + Math.Abs(from.Y - to.Y);
+        => int.Abs(from.X - to.X) + int.Abs(from.Y - to.Y);
 }

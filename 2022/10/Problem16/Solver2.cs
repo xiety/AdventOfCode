@@ -60,21 +60,21 @@ public class Solver2
             var newReleased = released.AddBefore(parent1.Id);
             var newReleases = releases.AddBefore(new(parent1.Name, parent1.Rate, currentTime + 1));
 
-            maximum = Math.Max(maximum, RecurseElephant(path1, path2, newReleased, newReleases, currentTime, parent1, parent2, true, opened2));
+            maximum = int.Max(maximum, RecurseElephant(path1, path2, newReleased, newReleases, currentTime, parent1, parent2, true, opened2));
         }
 
         foreach (var child1 in parent1.Connections)
         {
             if (opened1 || child1.Name != path1.Next?.Value)
             {
-                maximum = Math.Max(maximum, RecurseElephant(path1, path2, released, releases, currentTime, child1, parent2, false, opened2));
+                maximum = int.Max(maximum, RecurseElephant(path1, path2, released, releases, currentTime, child1, parent2, false, opened2));
                 moved = true;
             }
         }
 
         if (!moved)
         {
-            maximum = Math.Max(maximum, RecurseElephant(path1, path2, released, releases, currentTime, parent1, parent2, false, opened2));
+            maximum = int.Max(maximum, RecurseElephant(path1, path2, released, releases, currentTime, parent1, parent2, false, opened2));
         }
 
         return maximum;
@@ -93,20 +93,20 @@ public class Solver2
             var newReleased = released.AddBefore(parent2.Id);
             var newReleases = releases.AddBefore(new(parent2.Name, parent2.Rate, currentTime + 1));
 
-            maximum = Math.Max(maximum, Recurse(path1, path2, newReleased, newReleases, currentTime + 1, parent1, parent2, opened1, true));
+            maximum = int.Max(maximum, Recurse(path1, path2, newReleased, newReleases, currentTime + 1, parent1, parent2, opened1, true));
         }
 
         foreach (var child2 in parent2.Connections)
         {
             if (opened2 || child2.Name != path2.Next?.Value)
             {
-                maximum = Math.Max(maximum, Recurse(path1, path2, released, releases, currentTime + 1, parent1, child2, opened1, false));
+                maximum = int.Max(maximum, Recurse(path1, path2, released, releases, currentTime + 1, parent1, child2, opened1, false));
                 moved = true;
             }
         }
 
         if (!moved)
-            maximum = Math.Max(maximum, Recurse(path1, path2, released, releases, currentTime + 1, parent1, parent2, opened1, false));
+            maximum = int.Max(maximum, Recurse(path1, path2, released, releases, currentTime + 1, parent1, parent2, opened1, false));
 
         return maximum;
     }

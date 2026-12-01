@@ -279,7 +279,7 @@ public class Tetris(int width, int left, int topOffset)
 
     int FindPathFromLeftToRight(int from, int size)
     {
-        for (var y = Math.Min(glass.Count - 1, from + size + 1); y >= Math.Max(1, from - 1); --y)
+        for (var y = int.Min(glass.Count - 1, from + size + 1); y >= int.Max(1, from - 1); --y)
         {
             var full = true;
 

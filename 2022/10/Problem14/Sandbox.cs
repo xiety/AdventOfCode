@@ -31,16 +31,16 @@ class Sandbox(int width, int height)
     {
         if (a.X != b.X)
         {
-            var min = Math.Min(a.X, b.X);
-            var max = Math.Max(a.X, b.X);
+            var min = int.Min(a.X, b.X);
+            var max = int.Max(a.X, b.X);
 
             foreach (var x in min..(max + 1))
                 data[x, a.Y] = UnitType.Wall;
         }
         else
         {
-            var min = Math.Min(a.Y, b.Y);
-            var max = Math.Max(a.Y, b.Y);
+            var min = int.Min(a.Y, b.Y);
+            var max = int.Max(a.Y, b.Y);
 
             foreach (var y in min..(max + 1))
                 data[a.X, y] = UnitType.Wall;
