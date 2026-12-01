@@ -135,7 +135,7 @@ public class PreferToArrayExtensionAnalyzerTests
             CompilerDiagnostics = CompilerDiagnostics.None,
         };
 
-        if (fixedSource != null)
+        if (fixedSource is not null)
             test.ExpectedDiagnostics.Add(VerifyCS.Diagnostic().WithLocation(0));
 
         await test.RunAsync();

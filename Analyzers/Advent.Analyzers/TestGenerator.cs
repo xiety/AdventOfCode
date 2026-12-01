@@ -16,7 +16,7 @@ public class TestGenerator : IIncrementalGenerator
             .CreateSyntaxProvider(
                 predicate: static (s, _) => s is MethodDeclarationSyntax { AttributeLists.Count: > 0 },
                 transform: static (ctx, _) => GetMethodContext(ctx))
-            .Where(static m => m != null);
+            .Where(static m => m is not null);
 
         context.RegisterSourceOutput(
             context.CompilationProvider.Combine(methods.Collect()),

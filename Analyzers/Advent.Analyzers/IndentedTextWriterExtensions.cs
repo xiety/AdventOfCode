@@ -1,4 +1,4 @@
-﻿using System.CodeDom.Compiler;
+﻿namespace System.CodeDom.Compiler;
 
 static class IndentedTextWriterExtensions
 {

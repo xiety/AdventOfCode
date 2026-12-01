@@ -49,7 +49,7 @@ public sealed class RegexWrapperGenerator : IIncrementalGenerator
         var target = attrClass.TypeArguments[0];
         var canBeNull = target.IsReferenceType || IsNullableValueType(target);
 
-        return new Model(
+        return new(
             symbol.Name,
             target.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
             symbol.ContainingType.Name,

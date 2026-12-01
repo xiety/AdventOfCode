@@ -20,19 +20,19 @@ public sealed class ForLoopToRangeCodeFix : CodeFixProvider
 
     public override FixAllProvider GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
 
-    public override async Task RegisterCodeFixesAsync(CodeFixContext ctx)
+    public override async Task RegisterCodeFixesAsync(CodeFixContext context)
     {
-        var root = await ctx.Document.GetSyntaxRootAsync(ctx.CancellationToken).ConfigureAwait(false);
+        var root = await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false);
         if (root is null)
             return;
 
-        var diag = ctx.Diagnostics[0];
+        var diag = context.Diagnostics[0];
         var token = root.FindToken(diag.Location.SourceSpan.Start);
         var forStmt = token.Parent?.AncestorsAndSelf().OfType<ForStatementSyntax>().FirstOrDefault();
         if (forStmt is null)
             return;
 
-        ctx.RegisterCodeFix(CodeAction.Create(Title, ct => ConvertAsync(ctx.Document, forStmt, ct), Title), diag);
+        context.RegisterCodeFix(CodeAction.Create(Title, ct => ConvertAsync(context.Document, forStmt, ct), Title), diag);
     }
 
     static async Task<Document> ConvertAsync(Document doc, ForStatementSyntax f, CancellationToken ct)

@@ -22,7 +22,7 @@ public class InlineVariableInForeachSuppressor : DiagnosticSuppressor
         foreach (var diagnostic in context.ReportedDiagnostics)
         {
             var root = diagnostic.Location.SourceTree?.GetRoot(context.CancellationToken);
-            if (root == null)
+            if (root is null)
                 continue;
 
             var node = root.FindNode(diagnostic.Location.SourceSpan);
@@ -41,13 +41,11 @@ public class InlineVariableInForeachSuppressor : DiagnosticSuppressor
 
             var nextStatement = block.Statements[declaredIndex + 1];
 
-            if (nextStatement is ForEachStatementSyntax foreachStatement)
+            if (nextStatement is ForEachStatementSyntax foreachStatement
+             && foreachStatement.Expression is IdentifierNameSyntax identifierName
+             && identifierName.Identifier.ValueText == variableDeclarator.Identifier.ValueText)
             {
-                if (foreachStatement.Expression is IdentifierNameSyntax identifierName &&
-                    identifierName.Identifier.ValueText == variableDeclarator.Identifier.ValueText)
-                {
-                    context.ReportSuppression(Suppression.Create(suppression, diagnostic));
-                }
+                context.ReportSuppression(Suppression.Create(suppression, diagnostic));
             }
         }
     }

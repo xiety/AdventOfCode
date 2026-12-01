@@ -22,11 +22,11 @@ public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [rule];
 
-    public override void Initialize(AnalysisContext ctx)
+    public override void Initialize(AnalysisContext context)
     {
-        ctx.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
-        ctx.EnableConcurrentExecution();
-        ctx.RegisterSyntaxNodeAction(Analyze, SyntaxKind.ForStatement);
+        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
+        context.EnableConcurrentExecution();
+        context.RegisterSyntaxNodeAction(Analyze, SyntaxKind.ForStatement);
     }
 
     static void Analyze(SyntaxNodeAnalysisContext c)
@@ -99,6 +99,6 @@ public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
     }
 
     static bool IsNumeric(ITypeSymbol? t)
-        => t != null && t.AllInterfaces.Any(
+        => t is not null && t.AllInterfaces.Any(
             i => i.Name == "INumber" && i.ContainingNamespace.ToDisplayString() == "System.Numerics");
 }
