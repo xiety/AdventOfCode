@@ -24,6 +24,8 @@
   <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Problems'))">
     <PackageReference Include="BenchmarkDotNet" />
     <Compile Include="$(MSBuildThisFileDirectory)GlobalMSTestSettings.cs" Link="GlobalMSTestSettings.cs" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Advent.Common\Advent.Common.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Advent.BaseTests\Advent.BaseTests.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition="!$(MSBuildProjectFullPath.Contains('Advent.Common'))">

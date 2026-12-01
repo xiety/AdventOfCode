@@ -1,8 +1,2 @@
 ﻿<Project Sdk="MSTest.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\Advent.Common\Advent.Common.csproj" />
-    <ProjectReference Include="..\Advent.BaseTests\Advent.BaseTests.csproj" />
-  </ItemGroup>
-
 </Project>
