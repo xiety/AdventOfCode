@@ -8,6 +8,37 @@ public static class EnumerableExtensions
 {
     extension(Enumerable)
     {
+        public static T DoWhile<T>(T start, Func<T, T> body, Func<T, bool> check)
+        {
+            var n = start;
+
+            do
+                n = body(n);
+            while (check(n));
+
+            return n;
+        }
+
+        public static T While<T>(T start, Func<T, T> body, Func<T, bool> check)
+        {
+            var n = start;
+            while (check(n))
+                n = body(n);
+            return n;
+        }
+
+        public static IEnumerable<T> Generate<T>(T start, Func<T, T> body)
+        {
+            var n = start;
+
+            do
+            {
+                yield return n;
+                n = body(n);
+            }
+            while (true);
+        }
+
         public static IEnumerable<T> RangeTo<T>(T startIncl, T endExcl)
             where T : INumber<T>
         {
@@ -19,6 +50,13 @@ public static class EnumerableExtensions
             where T : INumber<T>
         {
             for (var i = startIncl; i < endExcl; i += step)
+                yield return i;
+        }
+
+        public static IEnumerable<T> Range<T>(T start, T length)
+            where T : INumber<T>
+        {
+            for (var i = start; i < start + length; ++i)
                 yield return i;
         }
     }
@@ -52,24 +90,6 @@ public static class EnumerableExtensions
 
         public IEnumerable<T> Do(Action<T> action)
             => source.Select(a => { action(a); return a; });
-
-        public IEnumerable<T> TakeNLowest<TPriority>(Func<T, TPriority> prioritySelector, int n)
-        {
-            var comparer = Comparer<TPriority>.Default;
-            var maxHeap = new PriorityQueue<T, TPriority>(n, Comparer<TPriority>.Create((p1, p2) => comparer.Compare(p2, p1)));
-
-            foreach (var item in source)
-            {
-                var priority = prioritySelector(item);
-
-                if (maxHeap.Count < n)
-                    maxHeap.Enqueue(item, priority);
-                else if (maxHeap.TryPeek(out _, out var highestPriorityInHeap) && comparer.Compare(priority, highestPriorityInHeap) < 0)
-                    maxHeap.EnqueueDequeue(item, priority);
-            }
-
-            return maxHeap.UnorderedItems.Select(x => x.Element);
-        }
 
         public IEnumerable<TResult> SelectPrevCurrNext<TResult>(
             Func<T?, T, T?, TResult> selector)
@@ -316,12 +336,6 @@ public static class EnumerableExtensions
                 yield return list;
         }
 
-        //public static void Deconstruct<TV>(source IEnumerable<TV> source, out TV a0, out IEnumerable<TV> a1)
-        //{
-        //    a0 = source.First();
-        //    a1 = source.Skip(1);
-        //}
-
         public void Deconstruct(out T a0, out T a1)
         {
             var enumerator = source.GetEnumerator();
@@ -361,30 +375,6 @@ public static class EnumerableExtensions
             where TR : IBinaryInteger<TR>
             => source.Aggregate(TR.Zero, (agg, t) => MathExtensions.Mod(agg + func(t), mod));
     }
-
-    //public static IEnumerable<T> Concat<T>(params IEnumerable<T>[] enumerables)
-    //{
-    //    foreach (var enumerable in enumerables)
-    //        foreach (var item in enumerable)
-    //            yield return item;
-    //}
-
-    //extension<T>(IReadOnlyList<T> collection)
-    //{
-    //    public IEnumerable<(T First, T Second)> EnumeratePairs()
-    //    {
-    //        for (var i = 0; i < collection.Count - 1; ++i)
-    //        {
-    //            for (var j = i + 1; j < collection.Count; ++j)
-    //            {
-    //                var a = collection[i];
-    //                var b = collection[j];
-
-    //                yield return (a, b);
-    //            }
-    //        }
-    //    }
-    //}
 
     extension<T>(IEnumerable<T> source)
         where T : IEqualityOperators<T, T, bool>
@@ -448,12 +438,6 @@ public static class EnumerableExtensions
 
             return 0;
         }
-    }
-
-    public static IEnumerable<long> LongRange(long start, long length)
-    {
-        for (var i = start; i < start + length; ++i)
-            yield return i;
     }
 
     extension<T>(IEnumerable<T> source)
@@ -603,23 +587,6 @@ public static class EnumerableExtensions
         public T? FirstOrNull()
             => source.Cast<T?>().FirstOrDefault();
     }
-
-    //public static IEnumerable<Pos> Range2d(int n1, int n2)
-    //{
-    //    for (var i1 = 0; i1 < n1; ++i1)
-    //        for (var i2 = 0; i2 < n2; ++i2)
-    //            yield return new(i1, i2);
-    //}
-
-    //public static void Deconstruct(source IEnumerable<int> @source, out Pos pos)
-    //{
-    //    var enumerator = @source.GetEnumerator();
-
-    //    Assign(enumerator, out var a);
-    //    Assign(enumerator, out var y);
-
-    //    pos = new(a, y);
-    //}
 
     static void Assign<T>(IEnumerator<T> enumerator, out T value)
     {

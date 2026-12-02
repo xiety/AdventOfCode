@@ -26,8 +26,8 @@ public static class Solver
     }
 
     static int Calculate(long time, long distance)
-        => EnumerableExtensions
-            .LongRange(0, time)
+        => Enumerable
+            .Range(0, time)
             .Count(b => ((time - b) * b) > distance);
 
     static long ParseB(string line)
