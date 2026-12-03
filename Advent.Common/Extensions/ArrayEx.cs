@@ -142,7 +142,7 @@ public static class ArrayEx
             => array[p.X, p.Y];
 
         public T GetOrDefault(Pos p, T defaultValue)
-            => array.IsInBounds(p) ? array[p.X, p.Y] : defaultValue;
+            => array.IsInBounds(p) ? array.Get(p) : defaultValue;
 
         public ref T GetRef(Pos p)
             => ref array[p.X, p.Y];

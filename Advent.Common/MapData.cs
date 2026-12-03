@@ -5,6 +5,9 @@ public static class MapData
     public static int[,] ParseMap(string[] lines)
         => ParseMap(lines, a => int.Parse($"{a}"));
 
+    public static bool[,] ParseMap(string[] lines, char wall)
+        => ParseMap(lines, a => a == wall);
+
     public static T[,] ParseMap<T>(string[] lines, Func<char, T> parse)
     {
         var height = lines.Length;
