@@ -65,7 +65,7 @@ public static class Solver
     }
 
     static bool[,] ToMap(string text)
-        => MapData.ParseMap(text.Split(Environment.NewLine), a => a == '#');
+        => MapData.ParseBool(text.Split(Environment.NewLine), '#');
 
     static int Wrap(int x, int max)
         => x switch

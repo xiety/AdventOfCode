@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(21, 1845)]
     public static long RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines);
+        var map = MapData.ParseInt(lines);
 
         return map.EnumeratePositions()
             .Count(a => IsVisibleTree(map, a));
@@ -14,7 +14,7 @@ public static class Solver
     [GeneratedTest<long>(8, 230112)]
     public static long RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines);
+        var map = MapData.ParseInt(lines);
 
         return map.EnumeratePositions()
             .Max(a => Scenic(map, a));

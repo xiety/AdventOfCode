@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(8, 7005)]
     public static long RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines, c => c);
+        var map = MapData.ParseChar(lines);
         var foundPath = FoundPath(map);
         return foundPath.Length % 2 == 0 ? foundPath.Length / 2 : foundPath.Length / 2 + 1;
     }
@@ -13,7 +13,7 @@ public static class Solver
     [GeneratedTest<long>(10, 417)]
     public static long RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines, c => c);
+        var map = MapData.ParseChar(lines);
 
         var foundPath = FoundPath(map);
 

@@ -49,7 +49,7 @@ public static class Solver
             .FirstOrDefault(a => a != Seat.Floor) == Seat.Occupied;
 
     static Seat[,] LoadData(string[] lines)
-        => MapData.ParseMap(lines, a => a switch { 'L' => Seat.Empty, '.' => Seat.Floor });
+        => MapData.Parse(lines, a => a switch { 'L' => Seat.Empty, '.' => Seat.Floor });
 
     delegate int CountFunc(Seat[,] map, Pos pos);
 }

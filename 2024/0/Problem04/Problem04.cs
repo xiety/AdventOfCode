@@ -8,7 +8,7 @@ public static class Solver
     [GeneratedTest<int>(18, 2397)]
     public static int RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines, a => $"{a}");
+        var map = MapData.ParseString(lines);
 
         var query = from p in map.EnumeratePositions()
                     from d in map.Deltas()
@@ -22,7 +22,7 @@ public static class Solver
     [GeneratedTest<int>(9, 1824)]
     public static int RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines, a => $"{a}");
+        var map = MapData.ParseString(lines);
 
         return map.EnumeratePositions()
             .Select(p => ArrayEx.DiagOffsets

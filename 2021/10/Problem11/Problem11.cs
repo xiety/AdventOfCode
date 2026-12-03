@@ -12,7 +12,7 @@ public static class Solver
 
     static (long, long) Calc(string[] lines, Func<int[,], long, bool> exit)
     {
-        var data = MapData.ParseMap(lines);
+        var data = MapData.ParseInt(lines);
 
         var counter = 0;
 

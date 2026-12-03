@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(136, 109654)]
     public static long RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines, c => c);
+        var map = MapData.ParseChar(lines);
 
         North(map);
 
@@ -16,7 +16,7 @@ public static class Solver
     [GeneratedTest<long>(64, 94876)]
     public static long RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines, c => c);
+        var map = MapData.ParseChar(lines);
 
         var history = new Dictionary<string, long>();
 
@@ -32,7 +32,7 @@ public static class Solver
                 var requiredKey = history.First(a => a.Value == required).Key;
                 var requiredData = requiredKey.Split(Environment.NewLine);
 
-                map = MapData.ParseMap(requiredData, c => c);
+                map = MapData.ParseChar(requiredData);
 
                 break;
             }

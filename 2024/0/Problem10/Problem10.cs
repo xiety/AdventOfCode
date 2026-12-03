@@ -5,14 +5,14 @@ public static class Solver
     [GeneratedTest<int>(36, 798)]
     public static int RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines);
+        var map = MapData.ParseInt(lines);
         return map.EnumeratePositionsOf(0).Sum(a => FindNumberOfPaths(map, a).Distinct().Count());
     }
 
     [GeneratedTest<int>(81, 1816)]
     public static int RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines);
+        var map = MapData.ParseInt(lines);
         return map.EnumeratePositionsOf(0).Sum(a => FindNumberOfPaths(map, a).Count());
     }
 

@@ -12,7 +12,7 @@ public static class Solver
 
     static IEnumerable<(int, Log[])> Run(string[] lines)
     {
-        var map = MapData.ParseMap(lines, a => $"{a}");
+        var map = MapData.ParseString(lines);
         var filled = new bool[map.Width, map.Height];
 
         do

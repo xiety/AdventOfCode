@@ -79,7 +79,7 @@ public static class Solver
     {
         var chunks = lines.SplitBy(String.Empty).ToArray();
         var palette = chunks[0][0].ToArray(a => a == '#');
-        var map = MapData.ParseMap([.. chunks[1]], a => a == '#');
+        var map = MapData.ParseBool(chunks[1], '#');
         return (palette, map);
     }
 }

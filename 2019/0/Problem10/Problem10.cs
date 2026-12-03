@@ -90,5 +90,5 @@ public static class Solver
     }
 
     static bool[,] LoadData(string[] lines)
-        => MapData.ParseMap(lines, a => a == '#');
+        => MapData.ParseBool(lines, '#');
 }

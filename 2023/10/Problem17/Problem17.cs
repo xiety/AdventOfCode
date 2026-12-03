@@ -12,7 +12,7 @@ public static class Solver
 
     static long Run(string[] lines, int min, int max)
     {
-        var map = MapData.ParseMap(lines);
+        var map = MapData.ParseInt(lines);
         return CalculateDistance(map, Pos.Zero, new(map.Width - 1, map.Height - 1), min, max);
     }
 

@@ -12,7 +12,7 @@ public static class Solver
 
     static int Run(string[] lines, int maxSteps, bool includeSelf)
     {
-        var map = MapData.ParseMap(lines, a => $"{a}");
+        var map = MapData.ParseString(lines);
 
         return map.Enumerate().Where(a => a.Item != ".").Select(a => a.Item).Distinct()
             .SelectMany(x => map.EnumeratePositionsOf(x).ToArray().EnumeratePairs())

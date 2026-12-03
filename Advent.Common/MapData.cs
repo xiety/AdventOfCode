@@ -2,13 +2,19 @@
 
 public static class MapData
 {
-    public static int[,] ParseMap(string[] lines)
-        => ParseMap(lines, a => int.Parse($"{a}"));
+    public static int[,] ParseInt(string[] lines)
+        => Parse(lines, a => int.Parse($"{a}"));
 
-    public static bool[,] ParseMap(string[] lines, char wall)
-        => ParseMap(lines, a => a == wall);
+    public static bool[,] ParseBool(string[] lines, char wall)
+        => Parse(lines, a => a == wall);
 
-    public static T[,] ParseMap<T>(string[] lines, Func<char, T> parse)
+    public static char[,] ParseChar(string[] lines)
+        => Parse(lines, a => a);
+
+    public static string[,] ParseString(string[] lines)
+        => Parse(lines, a => a.ToString());
+
+    public static T[,] Parse<T>(string[] lines, Func<char, T> parse)
     {
         var height = lines.Length;
         var width = lines[0].Length;

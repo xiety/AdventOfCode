@@ -18,7 +18,7 @@ public static class Solver
 
         foreach (var chunk in chunks)
         {
-            var map = MapData.ParseMap(chunk.ToArray(), c => c == '#');
+            var map = MapData.ParseBool(chunk, '#');
 
             var vs = ProcessVertical(map, min).ToArray();
             r += vs.Sum();

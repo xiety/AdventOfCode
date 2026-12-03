@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(15, 577)]
     public static long RunA(string[] lines)
     {
-        var data = MapData.ParseMap(lines);
+        var data = MapData.ParseInt(lines);
 
         var lowestPoints = LowestPoints(data);
 
@@ -15,7 +15,7 @@ public static class Solver
     [GeneratedTest<long>(1134, 1069200)]
     public static long RunB(string[] lines)
     {
-        var data = MapData.ParseMap(lines);
+        var data = MapData.ParseInt(lines);
 
         var lowestPoints = LowestPoints(data);
 

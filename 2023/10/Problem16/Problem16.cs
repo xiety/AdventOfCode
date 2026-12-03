@@ -5,14 +5,14 @@ public static class Solver
     [GeneratedTest<long>(46, 7307)]
     public static long RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines, c => c);
+        var map = MapData.ParseChar(lines);
         return Calculate(map, new(-1, 0), new(1, 0));
     }
 
     [GeneratedTest<long>(51, 7635)]
     public static long RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines, c => c);
+        var map = MapData.ParseChar(lines);
 
         var max = -1;
         var value = 0;

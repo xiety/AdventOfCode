@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(11048, 83432)]
     public static long RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines, a => $"{a}");
+        var map = MapData.ParseString(lines);
 
         var start = map.FindValue("S");
         var end = map.FindValue("E");
@@ -18,7 +18,7 @@ public static class Solver
     [GeneratedTest<long>(64, 467)]
     public static long RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines, a => $"{a}");
+        var map = MapData.ParseString(lines);
 
         var start = map.FindValue("S");
         var end = map.FindValue("E");

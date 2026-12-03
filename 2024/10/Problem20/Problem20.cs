@@ -102,5 +102,5 @@ public static class Solver
     }
 
     static int[,] LoadData(string[] lines)
-        => MapData.ParseMap(lines, a => a switch { '#' => -1, _ => 1 });
+        => MapData.Parse(lines, a => a switch { '#' => -1, _ => 1 });
 }

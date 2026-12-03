@@ -91,7 +91,7 @@ public static class Solver
     {
         var parts = lines.SplitBy(String.Empty).ToArray();
 
-        var map = MapData.ParseMap(parts[0], a => a switch { '#' => NodeType.Wall, 'O' => NodeType.Box, '@' => NodeType.Unit, _ => NodeType.None });
+        var map = MapData.Parse(parts[0], a => a switch { '#' => NodeType.Wall, 'O' => NodeType.Box, '@' => NodeType.Unit, _ => NodeType.None });
 
         var moves = String.Concat(parts[1])
             .ToArray(c => c switch { '^' => new Pos(0, -1), '>' => new Pos(1, 0), '<' => new Pos(-1, 0), 'v' => new Pos(0, 1) });

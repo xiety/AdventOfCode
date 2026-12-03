@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(94, 2218)]
     public static long RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines, c => c);
+        var map = MapData.ParseChar(lines);
         var path = LongestPathFinder.Find(map, new(1, 0), new(map.Width - 2, map.Height - 1));
         return path.Length;
     }

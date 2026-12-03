@@ -12,7 +12,7 @@ public static class Solver
 
     static long Run(string[] lines, int resize)
     {
-        var map = MapData.ParseMap(lines, c => c == '#');
+        var map = MapData.ParseBool(lines, '#');
 
         var emptyCols = GetEmptyCols(map);
         var emptyRows = GetEmptyRows(map);

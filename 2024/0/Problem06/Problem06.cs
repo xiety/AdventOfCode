@@ -69,7 +69,7 @@ public static class Solver
     static (bool[,], Pos) LoadData(string[] lines)
     {
         var start = MapData.FindPos(lines, '^');
-        var map = MapData.ParseMap(lines, c => c == '#');
+        var map = MapData.ParseBool(lines, '#');
         return (map, start);
     }
 

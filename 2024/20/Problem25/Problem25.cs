@@ -32,5 +32,5 @@ public static class Solver
            select item.GetColumns().ToArray(a => a.Length - Array.IndexOf(a, 1) - 1);
 
     static int[][,] LoadData(string[] lines)
-        => lines.SplitBy(String.Empty).ToArray(a => MapData.ParseMap(a, b => b == '#' ? 1 : 0));
+        => lines.SplitBy(String.Empty).ToArray(a => MapData.Parse(a, b => b == '#' ? 1 : 0));
 }

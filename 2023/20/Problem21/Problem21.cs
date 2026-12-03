@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(16, 3724)]
     public static long RunA(string[] lines, bool isSample)
     {
-        var map = MapData.ParseMap(lines, c => c == '#');
+        var map = MapData.ParseBool(lines, '#');
         var start = MapData.FindPos(lines, 'S');
 
         var currentSteps = new List<Pos> { start };

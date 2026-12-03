@@ -5,7 +5,7 @@ public static class Solver
     [GeneratedTest<long>(40, 415)]
     public static long RunA(string[] lines)
     {
-        var map = MapData.ParseMap(lines);
+        var map = MapData.ParseInt(lines);
 
         var path = PathFinder.Find(map, new(0, 0), new(map.Width - 1, map.Height - 1))
             ?? throw new();
@@ -16,7 +16,7 @@ public static class Solver
     [GeneratedTest<long>(315, 2864)]
     public static long RunB(string[] lines)
     {
-        var map = MapData.ParseMap(lines);
+        var map = MapData.ParseInt(lines);
 
         var bigMap = CreateBigMap(map);
 

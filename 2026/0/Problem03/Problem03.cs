@@ -13,16 +13,17 @@ public static class Solver
     static int Calc(string[] lines, bool rotated)
         => lines
             .SplitBy(String.Empty)
-            .Select(m => MapData.ParseMap(m, '#'))
+            .Select(m => MapData.ParseBool(m, '#'))
             .Select(a => Calc(a, rotated))
             .Mul();
 
     static int Calc(bool[,] map, bool rotated)
         => (from p in map.EnumeratePositionsOf(true)
-            from d in EnumerateOffsets(map, p, rotated)
-            where map[p.X + d.X, p.Y + d.Y]
-               && map[p.X + d.X - d.Y, p.Y + d.Y + d.X]
-               && map[p.X - d.Y, p.Y + d.X]
+            from d1 in EnumerateOffsets(map, p, rotated)
+            let d2 = new Pos(-d1.Y, d1.X)
+            where map.Get(p + d1)
+               && map.Get(p + d2)
+               && map.Get(p + d1 + d2)
             select 1).Count();
 
     static IEnumerable<Pos> EnumerateOffsets(bool[,] map, Pos p, bool rotated)
