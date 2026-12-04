@@ -290,6 +290,12 @@ public static class ArrayEx
 
     extension<T>(T[] array)
     {
+        public IEnumerable<T> Stride(int index, int step)
+        {
+            for (var i = index; i < array.Length; i += step)
+                yield return array[i];
+        }
+
         public void Dump()
             => Console.WriteLine(array.StringJoin(", "));
 

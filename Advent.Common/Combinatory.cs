@@ -4,32 +4,83 @@ public static class CombinatoryExtensions
 {
     extension<T>(T[] source)
     {
-        public IEnumerable<IEnumerable<T>> Permutations(int num)
+        public IEnumerable<T[]> Permutations(int length)
         {
-            if (num == 1)
-                return source.Select(a => new[] { a });
+            var used = new bool[source.Length];
+            var current = new T[length];
 
-            return source.Permutations(num - 1)
-                .SelectMany(a => source.Where(b => !a.Contains(b)),
-                            (a, b) => a.Append(b));
+            return PermutationsGenerator(source, current, used, 0);
         }
 
-        public IEnumerable<IEnumerable<T>> Combinations()
-            => source.Combinations(source.Length);
-
-        public IEnumerable<IEnumerable<T>> Combinations(int num)
+        IEnumerable<T[]> PermutationsGenerator(T[] current, bool[] used, int depth)
         {
-            return CombinationsRecurse(source, num);
-
-            static IEnumerable<IEnumerable<T>> CombinationsRecurse(ArraySegment<T> source, int num)
+            if (depth == current.Length)
             {
-                if (num == 1)
-                    return source.Select(a => new[] { a });
+                yield return current;
+                yield break;
+            }
 
-                return source
-                    .Index()
-                    .SelectMany(a => CombinationsRecurse(source.Slice(a.Index + 1), num - 1),
-                                (a, b) => b.Prepend(a.Item));
+            foreach (var i in source.Length)
+            {
+                if (used[i])
+                    continue;
+
+                used[i] = true;
+                current[depth] = source[i];
+
+                foreach (var result in PermutationsGenerator(source, current, used, depth + 1))
+                    yield return result;
+
+                used[i] = false;
+            }
+        }
+
+        public IEnumerable<T[]> PermutationsWithRepetition(int length)
+        {
+            var current = new T[length];
+            return GeneratePermutationsWithRepetition(source, current, 0);
+        }
+
+        IEnumerable<T[]> GeneratePermutationsWithRepetition(T[] current, int depth)
+        {
+            if (depth == current.Length)
+            {
+                yield return current;
+                yield break;
+            }
+
+            foreach (var i in source.Length)
+            {
+                current[depth] = source[i];
+
+                foreach (var result in GeneratePermutationsWithRepetition(source, current, depth + 1))
+                    yield return result;
+            }
+        }
+
+        public IEnumerable<T[]> Combinations()
+            => Combinations(source, source.Length);
+
+        public IEnumerable<T[]> Combinations(int length)
+        {
+            var current = new T[length];
+            return GenerateCombinations(source, current, 0, 0);
+        }
+
+        IEnumerable<T[]> GenerateCombinations(T[] current, int depth, int startIndex)
+        {
+            if (depth == current.Length)
+            {
+                yield return current;
+                yield break;
+            }
+
+            foreach (var i in startIndex..source.Length)
+            {
+                current[depth] = source[i];
+
+                foreach (var result in GenerateCombinations(source, current, depth + 1, i + 1))
+                    yield return result;
             }
         }
     }

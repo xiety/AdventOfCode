@@ -70,6 +70,19 @@ public static class EnumerableExtensions
 
     extension<T>(IEnumerable<T> source)
     {
+        public IEnumerable<T> Stride(int start, int step)
+        {
+            var index = 0;
+
+            foreach (var item in source)
+            {
+                if (index >= start && (index - start) % step == 0)
+                    yield return item;
+
+                index++;
+            }
+        }
+
         public IEnumerable<T> Even
             => source.WhereIndex(a => a % 2 == 0);
 
