@@ -6,7 +6,7 @@ public static class StackExtensions
     {
         public IEnumerable<T> PopMultiple(int quantity)
         {
-            for (var i = 0; i < quantity; ++i)
+            foreach (var i in quantity)
                 yield return stack.Pop();
         }
     }

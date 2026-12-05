@@ -6,6 +6,7 @@ public static class RangeExtensions
 {
     extension(Range range)
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "ADVENT002:Use foreach with range instead of for-loop", Justification = "Implementation")]
         public IEnumerator<int> GetEnumerator()
         {
             if (range.Start.IsFromEnd || range.End.IsFromEnd)
