@@ -322,6 +322,9 @@ public static class EnumerableExtensions
         public string StringJoin(string separator = "")
             => String.Join(separator, source);
 
+        public string StringJoin(char separator)
+            => String.Join(separator, source);
+
         public string StringJoin(string separator, Func<T, string> selection)
             => String.Join(separator, source.Select(selection));
 
@@ -599,6 +602,9 @@ public static class EnumerableExtensions
 
         public T? FirstOrNull()
             => source.Cast<T?>().FirstOrDefault();
+
+        public T? FirstOrNull(Func<T, bool> predicate)
+            => source.Where(predicate).Cast<T?>().FirstOrDefault();
     }
 
     static void Assign<T>(IEnumerator<T> enumerator, out T value)
