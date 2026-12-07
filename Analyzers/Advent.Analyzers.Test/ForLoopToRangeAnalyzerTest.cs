@@ -33,6 +33,42 @@ public class ForLoopToRangeAnalyzerTests
         );
 
     [TestMethod]
+    public async Task For_NumberLessEquals_TriggersAndFixes() =>
+        await RunAsync(
+            """
+            {|#0:for|} (var i = 0; i <= 10; ++i)
+            {
+                Console.WriteLine(i);
+            }
+            """,
+            """
+            foreach (var i in 11)
+            {
+                Console.WriteLine(i);
+            }
+            """
+        );
+
+    [TestMethod]
+    public async Task For_VariableLessEquals_TriggersAndFixes() =>
+        await RunAsync(
+            """
+            var col = 10;
+            {|#0:for|} (var i = 0; i <= col; ++i)
+            {
+                Console.WriteLine(i);
+            }
+            """,
+            """
+            var col = 10;
+            foreach (var i in col + 1)
+            {
+                Console.WriteLine(i);
+            }
+            """
+        );
+
+    [TestMethod]
     public async Task For_Range_TriggersAndFixes() =>
         await RunAsync(
             """
@@ -62,6 +98,25 @@ public class ForLoopToRangeAnalyzerTests
             """
             var a = 20;
             foreach (var i in (a - 5)..(a + 15))
+            {
+                Console.WriteLine(i);
+            }
+            """
+        );
+
+    [TestMethod]
+    public async Task For_RangeNoBrackets_TriggersAndFixes() =>
+        await RunAsync(
+            """
+            var list = new System.Collections.Generic.List<int>();
+            {|#0:for|} (var i = 5; i < list.Count; ++i)
+            {
+                Console.WriteLine(i);
+            }
+            """,
+            """
+            var list = new System.Collections.Generic.List<int>();
+            foreach (var i in 5..list.Count)
             {
                 Console.WriteLine(i);
             }

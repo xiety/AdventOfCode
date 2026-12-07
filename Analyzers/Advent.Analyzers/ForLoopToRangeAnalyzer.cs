@@ -40,6 +40,8 @@ public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
             return;
 
         var v = f.Declaration.Variables[0];
+        if (v.Initializer?.Value is null)
+            return;
 
         if (c.SemanticModel.GetDeclaredSymbol(v, c.CancellationToken) is not ILocalSymbol loopSym)
             return;
@@ -47,16 +49,22 @@ public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
         if (IsVariableMutatedInBody(c.SemanticModel, f.Statement, loopSym))
             return;
 
-        var cv = c.SemanticModel.GetConstantValue(v.Initializer!.Value, c.CancellationToken);
-        var isZeroStart = cv is { HasValue: true, Value: 0 or 0L or 0F or 0D or 0M };
-
         if (f.Condition is not BinaryExpressionSyntax cond)
             return;
+
+        if (cond.Kind() is not (SyntaxKind.LessThanExpression or SyntaxKind.LessThanOrEqualExpression))
+            return;
+
+        if (cond.Left is not IdentifierNameSyntax id || id.Identifier.ValueText != v.Identifier.ValueText)
+            return;
+
+        var cv = c.SemanticModel.GetConstantValue(v.Initializer.Value, c.CancellationToken);
+        var isZeroStart = cv is { HasValue: true, Value: 0 or 0L or 0F or 0D or 0M };
 
         if (isZeroStart)
         {
             var upperType = c.SemanticModel.GetTypeInfo(cond.Right, c.CancellationToken).Type;
-            if (upperType is null || !IsNumeric(upperType))
+            if (!IsNumeric(upperType))
                 return;
         }
         else
@@ -72,34 +80,43 @@ public sealed class ForLoopToRangeAnalyzer : DiagnosticAnalyzer
                 return;
         }
 
-        if (cond.Kind() != SyntaxKind.LessThanExpression &&
-            cond.Kind() != SyntaxKind.LessThanOrEqualExpression)
-            return;
-
-        if (cond.Left is not IdentifierNameSyntax id ||
-            id.Identifier.ValueText != v.Identifier.ValueText)
-            return;
-
-        var inc = f.Incrementors[0];
-        if (inc is not (PostfixUnaryExpressionSyntax or PrefixUnaryExpressionSyntax) &&
-            !(inc is BinaryExpressionSyntax add && add.Kind() == SyntaxKind.AddAssignmentExpression &&
-              add.Right is LiteralExpressionSyntax { Token.Value: 1 }))
+        if (!IsValidIncrement(f.Incrementors[0], v.Identifier.ValueText))
             return;
 
         c.ReportDiagnostic(Diagnostic.Create(rule, f.ForKeyword.GetLocation()));
     }
 
+    static bool IsValidIncrement(ExpressionSyntax inc, string varName)
+    {
+        if (inc is PrefixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PreIncrementExpression, Operand: IdentifierNameSyntax pId })
+            return pId.Identifier.ValueText == varName;
+
+        if (inc is PostfixUnaryExpressionSyntax { RawKind: (int)SyntaxKind.PostIncrementExpression, Operand: IdentifierNameSyntax oId })
+            return oId.Identifier.ValueText == varName;
+
+        if (inc is AssignmentExpressionSyntax { RawKind: (int)SyntaxKind.AddAssignmentExpression, Left: IdentifierNameSyntax aId, Right: LiteralExpressionSyntax { Token.Value: 1 } })
+            return aId.Identifier.ValueText == varName;
+
+        return false;
+    }
+
     static bool IsVariableMutatedInBody(SemanticModel semanticModel, StatementSyntax body, ILocalSymbol variableSymbol)
     {
-        var dataFlow = semanticModel.AnalyzeDataFlow(body)!;
-
-        if (!dataFlow.Succeeded)
+        var dataFlow = semanticModel.AnalyzeDataFlow(body);
+        if (dataFlow?.Succeeded != true)
             return true;
 
         return dataFlow.WrittenInside.Contains(variableSymbol);
     }
 
     static bool IsNumeric(ITypeSymbol? t)
-        => t?.AllInterfaces.Any(
-            i => i.Name == "INumber" && i.ContainingNamespace.ToDisplayString() == "System.Numerics") == true;
+    {
+        if (t is null)
+            return false;
+
+        static bool IsINumber(ITypeSymbol sym)
+            => sym is INamedTypeSymbol { Name: "INumber", Arity: 1, ContainingNamespace: { Name: "Numerics", ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true } } };
+
+        return IsINumber(t) || t.AllInterfaces.Any(IsINumber);
+    }
 }
