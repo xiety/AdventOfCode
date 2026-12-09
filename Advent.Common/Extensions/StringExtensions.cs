@@ -4,6 +4,9 @@ public static class StringExtensions
 {
     extension(string text)
     {
+        public int ToInt32()
+            => int.Parse(text);
+
         public IEnumerable<int> AllIndexesOf(string value, StringComparison comparison = StringComparison.Ordinal)
         {
             if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(value))
