@@ -28,6 +28,9 @@ public static class MapData
     }
 
     public static Pos FindPos(string[] lines, char c)
+        => FindPoses(lines, c).First();
+
+    public static IEnumerable<Pos> FindPoses(string[] lines, char c)
     {
         var height = lines.Length;
         var width = lines[0].Length;
@@ -35,8 +38,6 @@ public static class MapData
         foreach (var y in height)
             foreach (var x in width)
                 if (lines[y][x] == c)
-                    return new(x, y);
-
-        throw new("Not found");
+                    yield return new(x, y);
     }
 }

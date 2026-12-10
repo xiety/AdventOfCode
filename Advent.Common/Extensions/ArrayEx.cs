@@ -100,6 +100,12 @@ public static class ArrayEx
             return sb.ToString();
         }
 
+        public string Debug()
+            => array.Debug(0);
+
+        public string Debug(int columnSize)
+            => array.ToDump(Environment.NewLine, ",", a => $"{a}".PadLeft(columnSize));
+
         public void Dump()
             => array.Dump(Environment.NewLine, "", static a => a?.ToString() ?? "");
 
