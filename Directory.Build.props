@@ -23,6 +23,10 @@
   <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Problems'))">
     <PackageReference Include="BenchmarkDotNet" />
     <Compile Include="$(MSBuildThisFileDirectory)GlobalMSTestSettings.cs" Link="GlobalMSTestSettings.cs" />
+    <None Include="$(MSBuildThisFileDirectory)testconfig.json" Link="testconfig.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <TargetPath>$(AssemblyName).testconfig.json</TargetPath>
+    </None>
     <ProjectReference Include="$(MSBuildThisFileDirectory)Advent.Common\Advent.Common.csproj" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)Advent.BaseTests\Advent.BaseTests.csproj" />
   </ItemGroup>
